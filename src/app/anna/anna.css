@@ -1,0 +1,62 @@
+/* Everything here is scoped to .anna-root so the portfolio is unaffected. */
+.anna-root {
+  --burgundy: #4a0e1c;
+  --burgundy-deep: #2a0710;
+  --forest: #123a28;
+  --forest-deep: #0a2419;
+  --gold: #d9b15f;
+  --gold-bright: #f3dba0;
+  --gold-deep: #a97d2e;
+  --ivory: #f6ecd8;
+  --ivory-dim: #d8c7a8;
+  --ribbon: #7d0b1e;
+  --ribbon-light: #a21329;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #130407;
+  color: var(--ivory);
+  color-scheme: dark;
+  font-family: "Montserrat", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.anna-root * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anna-root .serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.anna-root .script {
+  font-family: "Dancing Script", cursive;
+}
+
+.anna-root .grabbable {
+  cursor: grab;
+  touch-action: none;
+}
+.anna-root .grabbable:active {
+  cursor: grabbing;
+}
+
+/* the letter and the photo gallery can scroll on small phones */
+.anna-root .scrollable {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.anna-root .scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anna-root * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

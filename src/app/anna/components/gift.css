@@ -1,0 +1,305 @@
+/* ===== Gift box visuals (shared by ribbon / paper / lid / letter steps) ===== */
+
+.giftScene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.gift {
+  position: relative;
+  width: clamp(220px, 68vw, 440px);
+  height: clamp(210px, 62vw, 420px);
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+  transform-style: preserve-3d;
+}
+
+/* plain gift box revealed once the paper is torn away */
+.boxBody {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 74%;
+  border-radius: 10px 10px 14px 14px;
+  background:
+    linear-gradient(180deg, #5a1322 0%, #43101c 55%, #320b14 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 220, 180, 0.12),
+    inset 0 -24px 44px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(217, 177, 95, 0.22);
+  overflow: hidden;
+}
+/* velvet sheen */
+.boxBody::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 80% at 30% 0%,
+    rgba(255, 210, 170, 0.14),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+.boxBody .gilt {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(217, 177, 95, 0.35);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* warm interior glow seen when the lid lifts */
+.interior {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 8%;
+  height: 30%;
+  border-radius: 8px 8px 0 0;
+  background: radial-gradient(
+    80% 140% at 50% 100%,
+    #ffe9b0 0%,
+    #ffb64d 35%,
+    #7a3b12 80%
+  );
+  filter: blur(2px);
+  z-index: 1;
+}
+
+/* the lid */
+.lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 32%;
+  z-index: 6;
+}
+.lid .lidTop {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #611525 0%, #490f1b 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 220, 180, 0.18),
+    0 14px 26px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px rgba(217, 177, 95, 0.3);
+}
+.lid .lidRim {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -6%;
+  height: 16%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #7a1a2d, #4c1019);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== wrapping paper (two tearable flaps) ===== */
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+.paperFlap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background-color: #430f1c;
+  background-image: url(/anna/wrap.svg);
+  background-size: 92px 92px;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(255, 220, 180, 0.12);
+  will-change: transform;
+}
+.paperFlap.left {
+  left: 0;
+  border-radius: 10px 0 0 12px;
+  transform-origin: left center;
+}
+.paperFlap.right {
+  right: 0;
+  border-radius: 0 10px 12px 0;
+  transform-origin: right center;
+}
+/* soft diagonal satin sheen across the paper */
+.paperFlap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 230, 200, 0.1) 48%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+/* torn seam down the middle */
+.paperFlap.left::after,
+.paperFlap.right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent);
+}
+.paperFlap.left::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.35), transparent);
+}
+.paperFlap.right::after {
+  left: 0;
+}
+
+/* ===== ribbon + bow ===== */
+.ribbon {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+}
+.strapV {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  left: 50%;
+  width: 15%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #5d0a18, #a21329 35%, #7d0b1e 65%, #5d0a18);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.strapH {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 46%;
+  height: 15%;
+  background: linear-gradient(180deg, #5d0a18, #a21329 35%, #7d0b1e 65%, #5d0a18);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.strapSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+
+.bow {
+  position: absolute;
+  left: 27%;
+  top: 30%;
+  width: 46%;
+  height: 46%;
+  z-index: 12;
+}
+.bowLoop {
+  position: absolute;
+  top: 12%;
+  width: 46%;
+  height: 72%;
+  background: radial-gradient(60% 60% at 50% 40%, #b8172f, #7d0b1e 70%, #560816);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
+}
+.bowLoop.l {
+  left: 0;
+  border-radius: 60% 40% 50% 50% / 70% 60% 40% 30%;
+  transform-origin: right center;
+}
+.bowLoop.r {
+  right: 0;
+  border-radius: 40% 60% 50% 50% / 60% 70% 30% 40%;
+  transform-origin: left center;
+}
+.bowTail {
+  position: absolute;
+  top: 55%;
+  width: 20%;
+  height: 70%;
+  background: linear-gradient(180deg, #a21329, #7d0b1e);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.4);
+}
+.bowTail.l {
+  left: 30%;
+  transform-origin: top center;
+  transform: rotate(14deg);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%);
+}
+.bowTail.r {
+  right: 30%;
+  transform-origin: top center;
+  transform: rotate(-14deg);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%);
+}
+.bowKnot {
+  position: absolute;
+  left: 40%;
+  top: 30%;
+  width: 20%;
+  height: 28%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #c21a33, #7d0b1e);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+  z-index: 3;
+}
+
+/* the grab handle (pull tab) on the ribbon */
+.pullHint {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* gift tag */
+.giftTag {
+  position: absolute;
+  z-index: 13;
+  padding: 10px 16px;
+  min-width: 120px;
+  text-align: center;
+  color: #3a2a12;
+  background: linear-gradient(180deg, #f7edd6, #e7d3ab);
+  border-radius: 6px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  transform: rotate(-6deg);
+}
+.giftTag::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a2a12;
+  box-shadow: inset 0 0 0 2px #e7d3ab;
+}
+
+/* shared cue label */
+.cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+  color: var(--ivory);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: clamp(10px, 2.6vw, 13px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
