@@ -10,6 +10,8 @@
 export interface GiftPhoto {
   src: string;
   caption: string;
+  /** "contain" shows the whole picture instead of cropping it to the frame. */
+  fit?: "contain";
 }
 
 export interface GiftConfig {
@@ -63,9 +65,9 @@ export const config: GiftConfig = {
 
   // Add up to ~6 photos. Set src to "" for a graceful placeholder.
   photos: [
-    { src: "", caption: "The day we met" },
-    { src: "", caption: "Our first trip" },
-    { src: "", caption: "That winter walk" },
+    { src: "/anna/photos/photo-booth.jpg", caption: "Photo booth us", fit: "contain" },
+    { src: "/anna/photos/mirror.jpg", caption: "Mirror, mirror" },
+    { src: "/anna/photos/cheek-kiss.jpg", caption: "My favorite place" },
     { src: "", caption: "Just us" },
   ],
 };

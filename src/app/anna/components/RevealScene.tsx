@@ -135,7 +135,7 @@ export default function RevealScene({ onReplay }: { onReplay: () => void }) {
                 <img
                   src={photo.src}
                   alt={photo.caption}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  style={{ width: "100%", height: "100%", objectFit: photo.fit ?? "cover" }}
                 />
               ) : (
                 <span
