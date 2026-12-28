@@ -53,6 +53,14 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="/gifts"
+              className="text-cyan-300 hover:text-cyan-200 transition-colors duration-200 text-sm font-medium"
+            >
+              Digital Gift Card
+            </a>
+          </li>
         </ul>
 
         {/* Resume Button */}
@@ -109,6 +117,15 @@ export default function Navbar() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/gifts"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2 text-cyan-300 hover:text-cyan-200 transition-colors"
+                >
+                  Digital Gift Card
+                </a>
+              </li>
               <li className="pt-2">
                 <a
                   href="#contact"

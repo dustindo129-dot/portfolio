@@ -1,0 +1,80 @@
+/* Everything here is scoped to .snow-root so the portfolio is unaffected. */
+.snow-root {
+  --snow: #f8fcff;
+  --ice: #d6eeff;
+  --sky: #87ceeb;
+  --festive: #367bc3;
+  --red: #e63946;
+  --midnight: #193b68;
+  --carrot: #ff8c3b;
+  --coal: #33383f;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: linear-gradient(180deg, #8fd2f2 0%, #a9ddf5 40%, #d6eeff 100%);
+  color: var(--midnight);
+  color-scheme: light;
+  font-family: "Nunito", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+}
+
+.snow-root * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snow-root .round {
+  font-family: "Fredoka", "Nunito", sans-serif;
+}
+.snow-root .festiveFont {
+  font-family: "Mountains of Christmas", "Fredoka", cursive;
+}
+
+.snow-root .grabbable {
+  cursor: grab;
+  touch-action: none;
+}
+.snow-root .grabbable:active {
+  cursor: grabbing;
+}
+
+.snow-root .scrollable {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.snow-root .scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+/* a soft speech bubble for the snowman's line */
+.snow-root .bubble {
+  position: relative;
+  background: #ffffff;
+  color: var(--midnight);
+  border-radius: 22px;
+  padding: 14px 20px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(25, 59, 104, 0.22);
+}
+.snow-root .bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-top-color: #ffffff;
+  border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-root * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
